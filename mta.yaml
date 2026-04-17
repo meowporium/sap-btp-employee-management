@@ -1,0 +1,42 @@
+_schema-version: '3.1'
+ID: employee-management-system
+version: 1.0.0
+description: HR Employee Management System - SAP CAP
+
+modules:
+  - name: employee-mgmt-srv
+    type: nodejs
+    path: gen/srv
+    requires:
+      - name: employee-mgmt-db
+      - name: employee-mgmt-auth
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 256M
+      disk-quota: 512M
+
+  - name: employee-mgmt-db-deployer
+    type: hdb
+    path: gen/db
+    requires:
+      - name: employee-mgmt-db
+    parameters:
+      buildpack: nodejs_buildpack
+
+resources:
+  - name: employee-mgmt-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  - name: employee-mgmt-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json

@@ -1,0 +1,30 @@
+{
+  "name": "employee-management-system",
+  "version": "1.0.0",
+  "description": "HR Employee Management System built with SAP Cloud Application Programming Model",
+  "author": "Pratham Singh Bhandari",
+  "license": "ISC",
+  "dependencies": {
+    "@sap/cds": "^7.0.0",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^7.0.0",
+    "@cap-js/sqlite": "^1.0.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "dev": "cds watch",
+    "build": "cds build/all"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "database": ":memory:"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "xsappname": "employee-management-system",
+  "tenant-mode": "dedicated",
+  "description": "HR Employee Management System Security",
+  "scopes": [
+    { "name": "$XSAPPNAME.admin", "description": "Admin access" },
+    { "name": "$XSAPPNAME.viewer", "description": "Read-only access" }
+  ],
+  "role-templates": [
+    {
+      "name": "Admin",
+      "description": "Full access to HR system",
+      "scope-references": ["$XSAPPNAME.admin"]
+    },
+    {
+      "name": "Viewer",
+      "description": "View-only access to HR system",
+      "scope-references": ["$XSAPPNAME.viewer"]
+    }
+  ]
+}

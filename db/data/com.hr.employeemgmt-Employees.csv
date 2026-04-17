@@ -1,0 +1,4 @@
+ID;firstName;lastName;email;phone;role;salary;joiningDate;status
+"e1001";"Pratham";"Bhandari";"pratham.bhandari@company.com";"9876543210";"Backend Developer";75000.00;"2024-01-15";"Active"
+"e1002";"Ananya";"Sharma";"ananya.sharma@company.com";"9876501234";"HR Manager";85000.00;"2023-06-01";"Active"
+"e1003";"Rohan";"Verma";"rohan.verma@company.com";"9123456789";"UI Developer";70000.00;"2024-03-20";"Active"
